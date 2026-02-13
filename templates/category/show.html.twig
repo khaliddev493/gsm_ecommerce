@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block body %}
+<h1>{{ category.name }}</h1>
+<div class="row">
+    {% for article in category.articles %}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ article.title }}</h5>
+                    <p>{{ article.description|slice(0, 100) }}...</p>
+                    <p><strong>{{ article.price }} €</strong></p>
+                    <a href="{{ path('article_show', {'id': article.id}) }}" class="btn btn-success">Voir plus</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p>Aucun article dans cette catégorie.</p>
+    {% endfor %}
+</div>
+{% endblock %}

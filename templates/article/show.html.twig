@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block body %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h2>{{ article.title }}</h2>
+        <p>{{ article.description }}</p>
+        <p><strong>Prix : {{ article.price }} €</strong></p>
+        <p>Catégorie : <a href="{{ path('category_show', {'id': article.category.id}) }}">{{ article.category.name }}</a></p>
+    </div>
+</div>
+<a href="{{ path('article_list') }}" class="btn btn-secondary">Retour à la liste</a>
+{% endblock %}

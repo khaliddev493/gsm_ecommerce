@@ -1,0 +1,10 @@
+<h1>Modifier l'article</h1>
+
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">Enregistrer</button>
+{{ form_end(form) }}
+
+{% if article.image %}
+    <img src="{{ asset('uploads/' ~ article.image) }}" alt="{{ article.title }}" style="max-width:200px;">
+{% endif %}
